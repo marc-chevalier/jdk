@@ -548,7 +548,7 @@ const Type* CheckCastPPNode::Value(PhaseGVN* phase) const {
       }
       result = in_type;
     } else if (in_ptr != TypePtr::Constant) {
-      result = my_type->cast_to_ptr_type(my_type->meet_ptr(in_ptr));
+      result = my_type->cast_to_ptr_type(my_type->join_ptr(in_ptr));
     }
   }
 
