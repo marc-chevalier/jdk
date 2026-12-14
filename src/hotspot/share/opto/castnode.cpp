@@ -543,7 +543,7 @@ const Type* CheckCastPPNode::Value(PhaseGVN* phase) const {
     if (in_ptr == TypePtr::Null) {
       // A null input cast to a type that cannot be null (e.g. NotNull) describes
       // an impossible value: the meet is empty, so the result must be BOTTOM.
-      if (my_type->meet_ptr(TypePtr::Null) == TypePtr::BotPTR) {
+      if (my_type->join_ptr(TypePtr::Null) == TypePtr::BotPTR) {
         return Type::BOTTOM;
       }
       result = in_type;
