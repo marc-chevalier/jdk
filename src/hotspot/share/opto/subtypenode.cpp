@@ -79,7 +79,7 @@ const Type* SubTypeCheckNode::sub(const Type* sub_t, const Type* super_t) const 
     unrelated_classes = true;
   }
   if (unrelated_classes) {
-    TypePtr::PTR mp = sub_t->as_ptr()->meet_ptr(super_t->as_ptr()->_ptr);
+    TypePtr::PTR mp = sub_t->as_ptr()->join_ptr(super_t->as_ptr()->_ptr);
     if (mp != TypePtr::Null && mp != TypePtr::TopPTR) {
       return TypeInt::CC_GT;
     }
