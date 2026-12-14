@@ -958,7 +958,7 @@ const Type *CmpLNode::sub( const Type *t1, const Type *t2 ) const {
   else if( r0->_lo == r1->_hi ) // Range is never low?
     return TypeInt::CC_GE;
 
-  const Type* meet = r0->meet(r1);
+  const Type* meet = r0->join(r1);
   if (meet == Type::BOTTOM) {
     return TypeInt::CC_NE;
   }
