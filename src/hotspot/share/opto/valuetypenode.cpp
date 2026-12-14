@@ -851,7 +851,7 @@ Node* ValueTypeNode::emit_substitutability_check(GraphKit* kit, Node* lhs, Node*
   const Type* rhs_type = igvn.type(rhs);
   assert(!lhs_type->maybe_null() && !rhs_type->maybe_null(), "must check null beforehand");
   ciValueKlass* vk = lhs_type->is_valueklassptr() ? lhs_type->value_klass() : rhs_type->value_klass();
-  const TypeInstPtr* vk_type = TypeOopPtr::make_from_klass(vk)->meet(TypePtr::NOTNULL)->as_instptr();
+  const TypeInstPtr* vk_type = TypeOopPtr::make_from_klass(vk)->join(TypePtr::NOTNULL)->as_instptr();
 
   if (!lhs->is_ValueType()) {
     if (!lhs_type->is_subseteq_of(vk_type)) {
