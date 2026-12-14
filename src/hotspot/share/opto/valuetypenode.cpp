@@ -792,7 +792,7 @@ static Node* emit_substitutability_check_pointer(GraphKit* kit, PhiNode* result,
   } else if (!lhs_type->as_ptr()->can_be_value_type() || !rhs_type->as_ptr()->can_be_value_type()) {
     // If one of the sides is not a value object, can only be substitutable if they are the same
     cmp = kit->CmpP(lhs, rhs);
-  } else if (lhs_type->as_instptr()->as_klass_type()->meet(rhs_type->as_instptr()->as_klass_type())->empty()) {
+  } else if (lhs_type->as_instptr()->as_klass_type()->join(rhs_type->as_instptr()->as_klass_type())->empty()) {
     // Both belongs to provably different types, must be different unless both are null. Cannot
     // rely on the pointer independence alone because different pointers may still be
     // substitutable.
