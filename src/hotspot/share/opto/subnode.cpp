@@ -1055,7 +1055,7 @@ const Type *CmpPNode::sub( const Type *t1, const Type *t2 ) const {
       // The oops classes are known to be unrelated. If the meet PTRs of
       // two oops is not Null and not Top, then we are sure that one
       // of the two oops is non-null, and the comparison will always fail.
-      TypePtr::PTR mp = r0->meet_ptr(r1->_ptr);
+      TypePtr::PTR mp = r0->join_ptr(r1->_ptr);
       if (mp != TypePtr::Null && mp != TypePtr::TopPTR) {
         return TypeInt::CC_GT;
       }
