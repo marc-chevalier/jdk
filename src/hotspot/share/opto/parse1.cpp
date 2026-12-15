@@ -331,7 +331,7 @@ void Parse::load_interpreter_state(Node* osr_buf) {
     // If the type reaches top, then this must be a local that
     // is mixing ints and oops or some such.  Forcing it to bottom
     // makes it go dead.
-    if (type == Type::TOP) {
+    if (type == Type::BOTTOM) {
       continue;
     }
     // Construct code to access the appropriate local.

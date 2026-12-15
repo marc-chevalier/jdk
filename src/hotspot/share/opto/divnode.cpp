@@ -1340,7 +1340,7 @@ static const Type* unsigned_mod_value(PhaseGVN* phase, const Node* mod) {
   const Type* t1 = phase->type(mod->in(1));
   const Type* t2 = phase->type(mod->in(2));
   if (t1 == Type::BOTTOM) {
-    return Type::BOTTOM;
+    return Type::TOP;
   }
   if (t2 == Type::BOTTOM) {
     return Type::BOTTOM;

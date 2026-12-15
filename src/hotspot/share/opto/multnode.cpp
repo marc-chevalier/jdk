@@ -127,7 +127,7 @@ const Type* ProjNode::proj_type(const Type* t) const {
   if (t == Type::BOTTOM) {
     return Type::BOTTOM;
   }
-  if (t == Type::TOP) {
+  if (t == Type::BOTTOM) {
     return Type::TOP;
   }
   t = t->as_tuple()->field_at(_con);

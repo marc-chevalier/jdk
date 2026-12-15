@@ -1222,7 +1222,7 @@ void PhiNode::verify_adr_type(VectorSet& visited, const TypePtr* at) const {
     const Node* np = in(i);
     if (np->is_Phi()) {
       np->as_Phi()->verify_adr_type(visited, at);
-    } else if (n->top_type() == Type::BOTTOM
+    } else if (n->top_type() == Type::TOP
                || (n->is_Mem() && n->in(MemNode::Address)->top_type() == Type::BOTTOM)) {
       // ignore bottom inputs
     } else {
@@ -1268,7 +1268,7 @@ void PhiNode::verify_adr_type(bool recursive) const {
 const Type* PhiNode::Value(PhaseGVN* phase) const {
   Node *r = in(0);              // RegionNode
   if( !r )                      // Copy or dead
-    return in(1) ? phase->type(in(1)) : Type::BOTTOM;
+    return in(1) ? phase->type(in(1)) : Type::TOP;
 
   // Note: During parsing, phis are often transformed before their regions.
   // This means we have to use type_or_null to defend against untyped regions.
@@ -1343,7 +1343,7 @@ const Type* PhiNode::Value(PhaseGVN* phase) const {
       }
     } else if (l->in(LoopNode::LoopBackControl) != nullptr &&
                in(LoopNode::EntryControl) != nullptr &&
-               phase->type(l->in(LoopNode::LoopBackControl)) == Type::BOTTOM) {
+               phase->type(l->in(LoopNode::LoopBackControl)) == Type::TOP) {
       // During CCP, if we saturate the type of a counted loop's Phi
       // before the special code for counted loop above has a chance
       // to run (that is as long as the type of the backedge's control

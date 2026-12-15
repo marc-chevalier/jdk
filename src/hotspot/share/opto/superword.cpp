@@ -2849,7 +2849,7 @@ void VTransform::adjust_pre_loop_limit_to_align_main_loop_vectors() {
 
   // Ensure the original loop limit is available from the pre-loop Opaque1 node.
   Node* orig_limit = pre_opaq->original_loop_limit();
-  assert(orig_limit != nullptr && igvn().type(orig_limit) != Type::BOTTOM, "");
+  assert(orig_limit != nullptr && igvn().type(orig_limit) != Type::TOP, "");
 
   // For the main-loop, we want the address of vpointer p to be memory aligned
   // with some alignment width (aw, a power of 2). When we enter the main-loop,

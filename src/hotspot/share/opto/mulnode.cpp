@@ -641,7 +641,7 @@ Node* MulHiLoLNode::match(const ProjNode* proj, const Matcher* match) {
 // A common routine used by UMulHiLNode and MulHiLNode
 const Type* MulHiValue(const Type* t1, const Type* t2, const Type* top) {
   // Either input is BOTTOM ==> the result is BOTTOM
-  if (t1 == Type::BOTTOM) return Type::BOTTOM;
+  if (t1 == Type::TOP) return Type::TOP;
   if (t2 == Type::BOTTOM) return Type::BOTTOM;
 
   // Either input is TOP ==> the result is the local TOP
