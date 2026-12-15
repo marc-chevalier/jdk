@@ -570,6 +570,7 @@ public:
 
   const TypeOopPtrMirror* as_oopptr() const override { return this; }
   virtual const TypeInstPtrMirror* as_instptr() const = 0;
+  virtual bool                     is_aryptr()  const = 0;
   virtual const TypeAryPtrMirror*  as_aryptr()  const = 0;
 
   void dump_on(outputStream& st) const override = 0;
@@ -640,6 +641,7 @@ public:
 
   const TypeInstPtrMirror* as_instptr() const override { return this; }
   const TypeAryPtrMirror*  as_aryptr()  const override { ShouldNotReachHere(); }
+  bool                     is_aryptr()  const override { return false; }
 
   virtual void dump_on(outputStream& st) const override {
     st.print("InstPtr:");
@@ -915,6 +917,7 @@ public:
   Type::Offset field_offset() const { return Type::Offset::bottom; }
 
   const TypeInstPtrMirror* as_instptr() const override { ShouldNotReachHere(); }
+  bool                     is_aryptr()  const override { return true; }
   const TypeAryPtrMirror*  as_aryptr()  const override { return this; }
 
   void dump_on(outputStream& st) const override {

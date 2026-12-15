@@ -144,6 +144,17 @@ private:
       // See oopptr_type_xmeet
       instance_id = TypeOopPtr::InstanceBot;
     }
+
+    {
+      Type::Offset t1_total_offset = t1->is_flat() ? Type::Offset(t1->offset()).add(t1->field_offset().get()) : Type::Offset(t1->offset());
+      Type::Offset t2_total_offset = t2->is_flat() ? Type::Offset(t2->offset()).add(t2->field_offset().get()) : Type::Offset(t2->offset());
+      Type::Offset total_offset = t1_total_offset.meet(t2_total_offset);
+      if (!flat && total_offset != Type::Offset::top && total_offset != Type::Offset::bottom) {
+        field_offset = Type::Offset::bottom;
+        offset = total_offset;
+      }
+    }
+
     return AryOopType::make(ptr, const_oop, ary, klass, xk, offset, field_offset, instance_id, speculative, inline_depth, autobox_cache);
   }
 
@@ -439,7 +450,11 @@ private:
     int instance_id = join_instance_id(t1, t2);
     auto speculative = join_speculative(t1, t2);
     int inline_depth = join_inline_depth(t1, t2);
-    if (offset == Type::Offset::top) {
+    if (
+      offset == Type::Offset::top
+      && (!t1->is_aryptr() || t1->as_aryptr()->field_offset() == Type::Offset::bottom)
+      && (!t2->is_aryptr() || t2->as_aryptr()->field_offset() == Type::Offset::bottom)
+    ) {
       return OopType::PtrType::make(Type::AnyPtr, TypePtr::TopPTR, offset, speculative, inline_depth);
     } else if ((t1->ptr() == TypePtr::Constant || t2->ptr() == TypePtr::Constant) && instance_id != TypeOopPtr::InstanceBot) {
       // A constant oop cannot be produced by an allocation in the current compilation
@@ -582,6 +597,16 @@ private:
     auto field_offset = t1->field_offset().join(t2->field_offset());
     if ((flat && not_flat) || (null_free && not_null_free) || field_offset == Type::Offset::top) {
       return AryOopType::PtrType::make(Type::AnyPtr, join_ptr_with_null(ptr), offset, speculative, inline_depth);
+    }
+
+    {
+      Type::Offset t1_total_offset = t1->is_flat() ? Type::Offset(t1->offset()).add(t1->field_offset().get()) : Type::Offset(t1->offset());
+      Type::Offset t2_total_offset = t2->is_flat() ? Type::Offset(t2->offset()).add(t2->field_offset().get()) : Type::Offset(t2->offset());
+      Type::Offset total_offset = t1_total_offset.join(t2_total_offset);
+      if (!flat && total_offset != Type::Offset::top && total_offset != Type::Offset::bottom) {
+        field_offset = Type::Offset::bottom;
+        offset = total_offset;
+      }
     }
 
     auto ary = AryType::make(elem, size, stable, flat, not_flat, null_free, not_null_free, atomic);
