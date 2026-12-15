@@ -1343,7 +1343,7 @@ const Type* PhiNode::Value(PhaseGVN* phase) const {
       }
     } else if (l->in(LoopNode::LoopBackControl) != nullptr &&
                in(LoopNode::EntryControl) != nullptr &&
-               phase->type(l->in(LoopNode::LoopBackControl)) == Type::TOP) {
+               phase->type(l->in(LoopNode::LoopBackControl)) == Type::BOTTOM) {
       // During CCP, if we saturate the type of a counted loop's Phi
       // before the special code for counted loop above has a chance
       // to run (that is as long as the type of the backedge's control

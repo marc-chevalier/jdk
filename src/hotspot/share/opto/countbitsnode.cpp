@@ -50,7 +50,7 @@ static int count_trailing_zeros_long(jlong l) {
 const Type* CountLeadingZerosINode::Value(PhaseGVN* phase) const {
   const Type* t = phase->type(in(1));
   if (t == Type::BOTTOM) {
-    return Type::BOTTOM;
+    return Type::TOP;
   }
 
   // To minimize `count_leading_zeros(x)`, we should make the highest 1 bit in x
