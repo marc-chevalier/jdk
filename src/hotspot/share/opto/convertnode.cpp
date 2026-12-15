@@ -879,7 +879,7 @@ Node* ConvL2INode::Ideal(PhaseGVN* phase, bool can_reshape) {
     Node* y = andl->in(2);
     assert( x != andl && y != andl, "dead loop in ConvL2INode::Ideal" );
     if (phase->type(x) == Type::BOTTOM)  return nullptr;
-    if (phase->type(y) == Type::BOTTOM)  return nullptr;
+    if (phase->type(y) == Type::TOP)  return nullptr;
     Node *add1 = phase->transform(new ConvL2INode(x));
     Node *add2 = phase->transform(new ConvL2INode(y));
     return new AddINode(add1,add2);

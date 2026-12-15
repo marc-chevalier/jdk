@@ -4843,7 +4843,7 @@ Node* LibraryCallKit::generate_array_guard_common(Node* kls, RegionNode* region,
   if (obj != nullptr && is_array_ctrl != nullptr && is_array_ctrl != bottom()) {
     // Keep track of the fact that 'obj' is an array to prevent
     // array specific accesses from floating above the guard.
-    *obj = _gvn.transform(new CheckCastPPNode(is_array_ctrl, *obj, TypeAryPtr::TOP));
+    *obj = _gvn.transform(new CheckCastPPNode(is_array_ctrl, *obj, TypeAryPtr::BOTTOM));
   }
   return ctrl;
 }
@@ -7511,7 +7511,7 @@ bool LibraryCallKit::inline_montgomeryMultiply() {
   const TypeAryPtr* m_type = m->Value(&_gvn)->isa_aryptr();
   if (a_type == nullptr || a_type->elem() == Type::TOP ||
       b_type == nullptr || b_type->elem() == Type::TOP ||
-      n_type == nullptr || n_type->elem() == Type::TOP ||
+      n_type == nullptr || n_type->elem() == Type::BOTTOM ||
       m_type == nullptr || m_type->elem() == Type::TOP) {
     // failed array check
     return false;

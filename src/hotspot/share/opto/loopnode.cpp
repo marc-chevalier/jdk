@@ -4027,7 +4027,7 @@ const Type* LoopLimitNode::Value(PhaseGVN* phase) const {
 //------------------------------Ideal------------------------------------------
 // Return a node which is more "ideal" than the current node.
 Node *LoopLimitNode::Ideal(PhaseGVN *phase, bool can_reshape) {
-  if (phase->type(in(Init))   == Type::BOTTOM ||
+  if (phase->type(in(Init))   == Type::TOP ||
       phase->type(in(Limit))  == Type::BOTTOM ||
       phase->type(in(Stride)) == Type::BOTTOM)
     return nullptr;  // Dead

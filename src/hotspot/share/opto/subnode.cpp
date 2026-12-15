@@ -2198,7 +2198,7 @@ static const Type* reverse_bytes(int opcode, const Type* con) {
 const Type* ReverseBytesNode::Value(PhaseGVN* phase) const {
   const Type* type = phase->type(in(1));
   if (type == Type::BOTTOM) {
-    return Type::BOTTOM;
+    return Type::TOP;
   }
   if (type->singleton()) {
     return reverse_bytes(Opcode(), type);

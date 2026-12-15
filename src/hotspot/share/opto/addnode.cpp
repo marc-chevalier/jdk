@@ -801,7 +801,7 @@ Node *AddPNode::Ideal(PhaseGVN *phase, bool can_reshape) {
             "dead loop in AddPNode::Ideal" );
     // Type of left input's right input
     const Type *t = phase->type( addp->in(Offset) );
-    if (t == Type::BOTTOM) return nullptr;
+    if (t == Type::TOP) return nullptr;
     const TypeX* t12 = t->as_intptr_t();
     if( t12->is_con() ) {       // Left input is an add of a constant?
       // If the right input is a constant, combine constants

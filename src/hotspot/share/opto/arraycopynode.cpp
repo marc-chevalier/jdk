@@ -250,7 +250,7 @@ Node* ArrayCopyNode::try_clone_instance(PhaseGVN *phase, bool can_reshape, int c
     const Type *type;
     if (bt == T_OBJECT) {
       if (!field->type()->is_loaded()) {
-        type = TypeInstPtr::TOP;
+        type = TypeInstPtr::BOTTOM;
       } else {
         ciType* field_klass = field->type();
         type = TypeOopPtr::make_from_klass(field_klass->as_klass());

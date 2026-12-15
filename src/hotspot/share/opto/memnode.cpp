@@ -3914,7 +3914,7 @@ const Type* StoreNode::Value(PhaseGVN* phase) const {
   const Type *t1 = phase->type( in(MemNode::Memory) );
   if (t1 == Type::BOTTOM) return Type::BOTTOM;
   const Type *t2 = phase->type( in(MemNode::Address) );
-  if (t2 == Type::BOTTOM) return Type::BOTTOM;
+  if (t2 == Type::TOP) return Type::TOP;
   const Type *t3 = phase->type( in(MemNode::ValueIn) );
   if (t3 == Type::BOTTOM) return Type::BOTTOM;
   Node* addr = in(MemNode::Address);

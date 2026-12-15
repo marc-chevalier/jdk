@@ -1028,7 +1028,7 @@ const Type* UDivINode::Value(PhaseGVN* phase) const {
   const Type *t1 = phase->type( in(1) );
   const Type *t2 = phase->type( in(2) );
   if (t1 == Type::BOTTOM) return Type::BOTTOM;
-  if (t2 == Type::BOTTOM) return Type::BOTTOM;
+  if (t2 == Type::TOP) return Type::TOP;
 
   if (t2 == TypeInt::ZERO) {
     return Type::BOTTOM;

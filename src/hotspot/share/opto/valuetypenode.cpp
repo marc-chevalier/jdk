@@ -2044,7 +2044,7 @@ const Type* ValueTypeNode::Value(PhaseGVN* phase) const {
     assert(false, "Unbuffered value type should not have known instance id");
   }
 #endif
-  if (toop == Type::BOTTOM) {
+  if (toop == Type::TOP) {
     return Type::BOTTOM;
   }
   const Type* t = toop->filter_speculative(_type);
