@@ -190,7 +190,7 @@ const Type* MulNode::Value(PhaseGVN* phase) const {
   const Type *t2 = phase->type( in(2) );
   // Either input is BOTTOM ==> the result is BOTTOM
   if (t1 == Type::BOTTOM) return Type::BOTTOM;
-  if (t2 == Type::BOTTOM) return Type::BOTTOM;
+  if (t2 == Type::TOP) return Type::TOP;
 
   // Either input is ZERO ==> the result is ZERO.
   // Not valid for floats or doubles since +0.0 * -0.0 --> +0.0
@@ -1941,7 +1941,7 @@ const Type* FmaFNode::Value(PhaseGVN* phase) const {
 //------------------------------Value------------------------------------------
 const Type* FmaHFNode::Value(PhaseGVN* phase) const {
   const Type* t1 = phase->type(in(1));
-  if (t1 == Type::BOTTOM) { return Type::BOTTOM; }
+  if (t1 == Type::TOP) { return Type::TOP; }
   if (t1->base() != Type::HalfFloatCon) { return Type::HALF_FLOAT; }
   const Type* t2 = phase->type(in(2));
   if (t2 == Type::BOTTOM) { return Type::BOTTOM; }

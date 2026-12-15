@@ -60,7 +60,7 @@ Node* DecodeNNode::Identity(PhaseGVN* phase) {
 
 const Type* DecodeNNode::Value(PhaseGVN* phase) const {
   const Type *t = phase->type( in(1) );
-  if (t == Type::BOTTOM) return Type::BOTTOM;
+  if (t == Type::TOP) return Type::TOP;
   if (t == TypeNarrowOop::NULL_PTR) return TypePtr::NULL_PTR;
 
   assert(t->is_narrowoop(), "only narrowoop here");

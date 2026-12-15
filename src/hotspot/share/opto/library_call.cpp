@@ -6891,7 +6891,7 @@ bool LibraryCallKit::inline_array_sort() {
   // Call the stub.
   const char *stubName = "arraysort_stub";
   make_runtime_call(RC_LEAF|RC_NO_FP, OptoRuntime::array_sort_Type(),
-                    stubAddr, stubName, TypePtr::TOP,
+                    stubAddr, stubName, TypePtr::BOTTOM,
                     obj_adr, elemType, fromIndex, toIndex);
 
   return true;

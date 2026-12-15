@@ -1131,7 +1131,7 @@ uint Node::size(PhaseRegAlloc *ra_) const { return 0; }
 const Node *Node::is_block_proj() const { return nullptr; }
 
 // Maximum guaranteed type
-const Type* Node::top_type() const { return Type::TOP; }
+const Type* Node::top_type() const { return Type::BOTTOM; }
 
 
 // Get the worst-case Type output for this Node.

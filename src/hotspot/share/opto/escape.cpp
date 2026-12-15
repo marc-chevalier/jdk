@@ -2581,7 +2581,7 @@ void ConnectionGraph::process_call_arguments(CallNode *call) {
         assert(arg_ptn != nullptr, "should be registered");
         PointsToNode::EscapeState arg_esc = arg_ptn->escape_state();
         if (is_arraycopy || arg_esc < PointsToNode::ArgEscape) {
-          assert(aat == Type::BOTTOM || aat == TypePtr::NULL_PTR ||
+          assert(aat == Type::TOP || aat == TypePtr::NULL_PTR ||
                  aat->is_ptr(), "expecting an Ptr");
           bool arg_has_oops = aat->is_oopptr() &&
                               (aat->is_instptr() ||

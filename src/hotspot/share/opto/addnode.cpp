@@ -882,7 +882,7 @@ const Type* AddPNode::Value(PhaseGVN* phase) const {
   // Either input is BOTTOM ==> the result is BOTTOM
   const Type *t1 = phase->type( in(Address) );
   const Type *t2 = phase->type( in(Offset) );
-  if (t1 == Type::BOTTOM) return Type::BOTTOM;
+  if (t1 == Type::TOP) return Type::TOP;
   if (t2 == Type::BOTTOM) return Type::BOTTOM;
 
   // Left input is a pointer

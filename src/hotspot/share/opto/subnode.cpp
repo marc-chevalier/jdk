@@ -92,7 +92,7 @@ const Type* SubNode::Value_common(PhaseValues* phase) const {
   // Either input is BOTTOM ==> the result is BOTTOM
   const Type* t1 = (in1 == this) ? Type::BOTTOM : phase->type(in1);
   if (t1 == Type::BOTTOM) return Type::BOTTOM;
-  const Type* t2 = (in2 == this) ? Type::BOTTOM : phase->type(in2);
+  const Type* t2 = (in2 == this) ? Type::TOP : phase->type(in2);
   if (t2 == Type::BOTTOM) return Type::BOTTOM;
 
   // Not correct for SubFnode and AddFNode (must check for infinity)

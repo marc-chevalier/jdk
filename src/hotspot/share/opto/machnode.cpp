@@ -450,7 +450,7 @@ const TypePtr* MachNode::compute_adr_type_from_inputs() const {
     }
     // %%% make offset be intptr_t
     assert(!Universe::heap()->is_in(cast_to_oop(offset)), "must be a raw ptr");
-    return TypeRawPtr::TOP;
+    return TypeRawPtr::BOTTOM;
   }
 
   // base of -1 with no particular offset means all of memory
