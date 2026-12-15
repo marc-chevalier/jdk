@@ -3303,7 +3303,7 @@ bool PhaseCCP::analyze_step(Unique_Node_List<Node>& worklist, Node* n) {
     set_type(n, new_type);
     push_child_nodes_to_worklist(worklist, n);
   }
-  if (KillPathsReachableByDeadDataNode && n->is_Type() && new_type == Type::BOTTOM) {
+  if (KillPathsReachableByDeadDataNode && n->is_Type() && new_type == Type::TOP) {
     // Keep track of Type nodes to kill CFG paths that use Type
     // nodes that become dead.
     _maybe_bottom_type_or_div_mod_nodes.push(n);

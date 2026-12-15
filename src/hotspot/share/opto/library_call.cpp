@@ -2570,7 +2570,7 @@ bool LibraryCallKit::inline_unsafe_access(bool is_store, const BasicType type, c
 
   // Try to categorize the address.
   Compile::AliasType* alias_type = C->alias_type(adr_type);
-  assert(alias_type->index() != Compile::AliasIdxTop, "no bare pointers here");
+  assert(alias_type->index() != Compile::AliasIdxBot, "no bare pointers here");
 
   assert((alias_type->index() == Compile::AliasIdxRaw) ==
          (is_non_heap_access || (can_access_non_heap && alias_type->field() == nullptr)), "wrong alias");
@@ -8408,7 +8408,7 @@ bool LibraryCallKit::inline_cipherBlockChaining_AESCrypt(vmIntrinsics::ID id) {
   // (1) src and dest are arrays.
   const TypeAryPtr* src_type = src->Value(&_gvn)->isa_aryptr();
   const TypeAryPtr* dest_type = dest->Value(&_gvn)->isa_aryptr();
-  assert(src_type != nullptr &&  src_type->elem() != Type::TOP &&
+  assert(src_type != nullptr &&  src_type->elem() != Type::BOTTOM &&
          dest_type != nullptr && dest_type->elem() != Type::TOP, "args are strange");
 
   // checks are the responsibility of the caller

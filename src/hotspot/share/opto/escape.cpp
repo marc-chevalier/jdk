@@ -4387,7 +4387,7 @@ bool ConnectionGraph::split_AddP(Node *addp, Node *base) {
     // compute an appropriate address type (cases #3 and #5).
     assert(igvn->type(addp) == TypeRawPtr::NOTNULL, "must be raw pointer");
     assert(addp->in(AddPNode::Address)->is_Proj(), "base of raw address must be result projection from allocation");
-    intptr_t offs = (int)igvn->find_intptr_t_con(addp->in(AddPNode::Offset), Type::OffsetTop);
+    intptr_t offs = (int)igvn->find_intptr_t_con(addp->in(AddPNode::Offset), Type::OffsetBot);
     assert(offs != Type::OffsetTop, "offset must be a constant");
     if (base_t->is_aryptr()) {
       // In the case of a flat value type array, each field has its
@@ -4765,7 +4765,7 @@ Node* ConnectionGraph::find_inst_mem(Node* orig_mem, int alias_idx, Unique_Node_
     }
     if (result->is_Mem()) {
       const Type *at = igvn->type(result->in(MemNode::Address));
-      if (at == Type::BOTTOM) {
+      if (at == Type::TOP) {
         break; // Dead
       }
       assert(at->is_ptr(), "pointer type required.");

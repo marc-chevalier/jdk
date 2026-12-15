@@ -123,7 +123,7 @@ const Type* CountTrailingZerosINode::Value(PhaseGVN* phase) const {
 const Type* CountTrailingZerosLNode::Value(PhaseGVN* phase) const {
   const Type* t = phase->type(in(1));
   if (t == Type::BOTTOM) {
-    return Type::BOTTOM;
+    return Type::TOP;
   }
 
   // The proof of correctness is same as the above comments

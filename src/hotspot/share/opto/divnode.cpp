@@ -474,7 +474,7 @@ Node* unsigned_div_ideal(PhaseGVN* phase, bool can_reshape, Node* div) {
   }
 
   const Type* t = phase->type(div->in(2));
-  if (t == Type::BOTTOM) {
+  if (t == Type::TOP) {
     return nullptr;
   }
   const TypeClass* type_divisor = t->cast<TypeClass>();

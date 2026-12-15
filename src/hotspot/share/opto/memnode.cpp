@@ -1643,7 +1643,7 @@ Node* LoadNode::convert_to_unsigned_load(PhaseGVN& gvn) {
       return nullptr;
   }
   const Type* mem_t = gvn.type(in(MemNode::Address));
-  if (mem_t == Type::BOTTOM) {
+  if (mem_t == Type::TOP) {
     return gvn.C->bottom();
   }
   return LoadNode::make(gvn, in(MemNode::Control), in(MemNode::Memory), in(MemNode::Address),
@@ -4824,7 +4824,7 @@ Node *MemBarNode::Ideal(PhaseGVN *phase, bool can_reshape) {
         // Check for scalar replaced object reference.
         if (t_oop != nullptr && t_oop->is_known_instance_field() &&
             t_oop->offset() != Type::OffsetTop &&
-            t_oop->offset() != Type::OffsetBot) {
+            t_oop->offset() != Type::OffsetTop) {
           eliminate = true;
         }
       }
